@@ -1,0 +1,642 @@
+/* ===== 1. DESIGN TOKENS ===== */
+:root {
+    --color-bg: #0D121C;
+    --color-surface: #1C2333;
+    --color-footer: #1E293B;
+    --color-accent: #D6F98A;
+    --color-text: #FFFFFF;
+    --color-muted: #8A93A6;
+    --color-on-accent: #0D121C;
+    --color-error: #FF6B6B;
+
+    --font-main: "Inter", Arial, sans-serif;
+
+    --radius-pill: 999px;
+    --radius-card: 24px;
+
+    --header-height: 4.5rem;
+}
+
+
+/* ===== 2. RESET AND BASE ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Inputs and buttons do not inherit the font by default */
+input,
+button {
+    font: inherit;
+}
+
+
+/* ===== 3. UTILITIES ===== */
+.wrapper {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Hidden on screen but still read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Same vertical spacing for every section */
+.section {
+    padding: 4rem 0;
+}
+
+/* The sticky header must not cover the section title */
+section {
+    scroll-margin-top: var(--header-height);
+}
+
+.section-tag {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.section-title {
+    margin-bottom: 1rem;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.section-text {
+    margin-bottom: 1.5rem;
+    color: var(--color-muted);
+}
+
+
+
+/* ===== 4. BUTTONS AND FOCUS ===== */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;              /* minimum touch area */
+    padding: 0.6rem 1.5rem;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--color-accent);
+}
+
+/* Small "press" effect when clicked */
+.btn-primary:active {
+    transform: scale(0.96);
+}
+
+/* Visible focus when using the keyboard */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+
+
+/* ===== 5. HEADER AND MOBILE MENU ===== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-surface);
+}
+
+.header-content {
+    display: flex;
+    flex-wrap: wrap;               /* the open menu drops to a new line */
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--header-height);
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.nav-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4rem 1.1rem;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.nav-toggle-label:hover {
+    background-color: var(--color-surface);
+}
+
+/* The checkbox is hidden, so its focus is shown on the label */
+.nav-toggle:focus-visible + .nav-toggle-label {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Menu closed by default on mobile */
+.main-nav {
+    display: none;
+    width: 100%;
+    padding-bottom: 1rem;
+}
+
+/* When the checkbox is checked, the menu opens */
+.nav-toggle:checked ~ .main-nav {
+    display: block;
+}
+
+.nav-list a {
+    display: block;
+    padding: 0.7rem 1rem;
+    color: var(--color-muted);
+    transition: color 0.2s;
+}
+
+.nav-list a:hover {
+    color: var(--color-accent);
+}
+
+
+
+/* ===== 6. HERO ===== */
+.hero {
+    padding: 5rem 0;
+    text-align: center;
+    /* Decoration only with CSS: glow + diagonal lines */
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(214, 249, 138, 0.18), transparent 60%),
+        repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 40px);
+}
+
+.hero-title {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.hero-title-accent {
+    color: var(--color-accent);
+}
+
+.hero-text {
+    max-width: 36rem;
+    margin: 0 auto 2rem;
+    color: var(--color-muted);
+}
+
+
+/* ===== 7. FORMS ===== */
+/* Mobile: input and button stacked, full width */
+.subscribe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.hero-form {
+    max-width: 30rem;
+    margin: 0 auto;
+}
+
+.form-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--color-text);
+    transition: border-color 0.2s;
+}
+
+.form-input::placeholder {
+    color: var(--color-muted);
+}
+
+.form-input:hover,
+.form-input:focus-visible {
+    border-color: var(--color-accent);
+}
+
+.form-input:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Error message hidden by default */
+.form-error {
+    display: none;
+    padding-left: 1.25rem;
+    color: var(--color-error);
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+/* Invalid value (and the field is not empty): red border + message */
+.form-input:invalid:not(:placeholder-shown) {
+    border-color: var(--color-error);
+}
+
+.form-input:invalid:not(:placeholder-shown) ~ .form-error {
+    display: block;
+}
+
+
+/* ===== 8. TWO-COLUMN LAYOUT (About, Services, FAQ) ===== */
+/* Mobile: one column. It becomes two columns in the media query */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.about-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;           /* same proportion for any photo */
+    object-fit: cover;             /* crops the photo instead of stretching it */
+    border-radius: var(--radius-card);
+}
+
+
+/* ===== 9. SERVICES ===== */
+.service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.service-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.service-icon {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.service-title {
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+}
+
+.service-text {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+
+/* ===== 10. FAQ ===== */
+.faq-layout {
+    align-items: start;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--color-surface);
+}
+
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 1rem 0;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;              /* removes the default triangle */
+    transition: color 0.2s;
+}
+
+/* Removes the triangle in Safari */
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary:hover {
+    color: var(--color-accent);
+}
+
+/* The "+" circle */
+.faq-item summary::after {
+    content: "+";
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+    transition: transform 0.2s;
+}
+
+/* When the question is open, the "+" turns into an "x" */
+.faq-item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    padding-bottom: 1rem;
+    color: var(--color-muted);
+}
+
+.newsletter-title {
+    font-size: 1.5rem;
+}
+
+
+
+/* ===== 11. TESTIMONIALS (CAROUSEL) ===== */
+/* Horizontal carousel with scroll-snap */
+.testimonials-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) var(--color-surface);
+}
+
+.testimonial-card {
+    flex: 0 0 85%;                 /* each card takes 85% of the width */
+    scroll-snap-align: start;
+    padding: 1.5rem;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+}
+
+.testimonial-card--featured {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.testimonial-figure {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* The author goes first visually, but after the quote in the HTML */
+.testimonial-author {
+    order: -1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.avatar {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.testimonial-card--featured .avatar {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+.testimonial-name {
+    display: block;
+    font-weight: 600;
+}
+
+.testimonial-role {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+}
+
+.testimonial-card--featured .testimonial-role {
+    color: var(--color-on-accent);
+}
+
+.testimonial-quote {
+    font-size: 0.95rem;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.carousel-dot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    font-size: 0.85rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.carousel-dot:hover {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+
+
+/* ===== 12. FOOTER ===== */
+.site-footer {
+    padding: 2rem 0;
+    background-color: var(--color-footer);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.25rem;
+}
+
+.footer-links a {
+    display: inline-block;
+    padding: 0.7rem 0;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--color-accent);
+}
+
+
+
+/* ===== 13. MEDIA QUERIES ===== */
+
+/* --- Tablet: 768px and up --- */
+@media (min-width: 768px) {
+
+    /* Menu always visible, the "Menú" button is hidden */
+    .nav-toggle-label {
+        display: none;
+    }
+
+    .main-nav {
+        display: block;
+        width: auto;
+        padding-bottom: 0;
+    }
+
+    .nav-list {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .nav-list a {
+        padding: 0.5rem 0;
+        font-size: 0.9rem;
+    }
+
+    /* Form: input and button in one row */
+    .subscribe-form {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .form-input {
+        flex: 1;
+        width: auto;
+        min-width: 0;              /* lets the input shrink so the button fits */
+    }
+
+    /* The error message goes below, full width */
+    .form-error {
+        order: 3;
+        width: 100%;
+    }
+
+    /* Two columns */
+    .two-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .section {
+        padding: 5rem 0;
+    }
+
+    /* Two cards visible in the carousel */
+    .testimonial-card {
+        flex-basis: 48%;
+    }
+
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+/* --- Desktop: 1024px and up --- */
+@media (min-width: 1024px) {
+
+    /* The accent part of the title goes on its own line */
+    .hero-title-accent {
+        display: block;
+    }
+
+    /* Almost three cards visible, like the design */
+    .testimonial-card {
+        flex-basis: 38%;
+    }
+}
