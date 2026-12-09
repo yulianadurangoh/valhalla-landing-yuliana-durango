@@ -1,81 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Valhalla | Auditoría de calidad y seguridad de software</title>
-    <meta name="description" content="Valhalla audita la calidad y la seguridad del software de pymes latinoamericanas.">
+    <meta
+      name="description"
+      content="Valhalla audita la calidad y la seguridad del software de pymes latinoamericanas."
+    />
 
     <!-- Google Fonts: Inter 400, 500, 600, 700 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-
-    <!--HEADER-->  
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!--HEADER-->
     <header class="site-header" id="home">
-        <div class="wrapper header-content">
-            <a href="#home" class="logo">Valhalla</a>
+      <div class="wrapper header-content">
+        <a href="#home" class="logo">Valhalla</a>
 
-            <!-- Mobile menu without JS: the checkbox saves the open/closed state -->
-            <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden">
-            <label for="nav-toggle" class="nav-toggle-label">
-                <span aria-hidden="true">☰</span> Menú
-            </label>
+        <!-- Mobile menu without JS: the checkbox saves the open/closed state -->
+        <input
+          type="checkbox"
+          id="nav-toggle"
+          class="nav-toggle visually-hidden"
+        />
+        <label for="nav-toggle" class="nav-toggle-label">
+          <span aria-hidden="true">☰</span> Menú
+        </label>
 
-            <nav class="main-nav" aria-label="Navegación principal">
-                <ul class="nav-list">
-                    <li><a href="#home">Inicio</a></li>
-                    <li><a href="#about">Nosotros</a></li>
-                    <li><a href="#services">Servicios</a></li>
-                    <li><a href="#faq">Preguntas</a></li>
-                    <li><a href="#testimonials">Testimonios</a></li>
-                </ul>
-            </nav>
-        </div>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#about">Nosotros</a></li>
+            <li><a href="#services">Servicios</a></li>
+            <li><a href="#faq">Preguntas</a></li>
+            <li><a href="#testimonials">Testimonios</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main>
-            <!-- ===== HERO ===== -->
-        <section class="hero" id="hero">
-            <div class="wrapper">
-                <h1 class="hero-title">
-                    <span class="hero-title-accent">Soluciones inteligentes para hacer crecer</span>
-                    tu negocio en línea
-                </h1>
-                <p class="hero-text">
-                    Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.
+      <!-- ===== HERO ===== -->
+      <section class="hero" id="hero">
+        <div class="wrapper">
+          <h1 class="hero-title">
+            <span class="hero-title-accent"
+              >Soluciones inteligentes para hacer crecer</span
+            >
+            tu negocio en línea
+          </h1>
+          <p class="hero-text">
+            Auditamos tu código, detectamos riesgos antes de que lleguen a
+            producción y te ayudamos a lanzar software confiable.
+          </p>
+
+          <form class="subscribe-form hero-form" action="#hero">
+            <label for="hero-email" class="visually-hidden"
+              >Correo electrónico</label
+            >
+            <input
+              type="email"
+              id="hero-email"
+              name="email"
+              class="form-input"
+              placeholder="tucorreo@ejemplo.com"
+              autocomplete="email"
+              required
+            />
+            <p class="form-error">
+              Escribe un correo válido, por ejemplo: tucorreo@ejemplo.com
+            </p>
+            <button type="submit" class="btn-primary">Suscribirme</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ===== -->
+      <section class="section" id="about">
+        <div class="wrapper two-columns">
+          <div>
+            <p class="section-tag">Nosotros</p>
+            <h2 class="section-title">
+              El mejor lugar para auditar tu software
+            </h2>
+            <p class="section-text">
+              Combinamos revisiones humanas y herramientas automáticas para
+              encontrar errores, vulnerabilidades y deuda técnica. Te entregamos
+              un reporte claro, con prioridades y pasos concretos para corregir.
+            </p>
+            <a href="#services" class="btn-primary"
+              >Conoce más <span aria-hidden="true">→</span></a
+            >
+          </div>
+
+          <img
+            src="assets/img/about-programmer.jpg"
+            alt="Persona programando frente a varias pantallas con código"
+            width="560"
+            height="420"
+            loading="lazy"
+            class="about-image"
+          />
+        </div>
+      </section>
+      <!-- ===== SERVICES (HOW IT WORKS) ===== -->
+      <section class="section" id="services">
+        <div class="wrapper two-columns">
+          <div>
+            <p class="section-tag">Cómo funciona</p>
+            <h2 class="section-title">
+              Acompañamos a equipos en toda Latinoamérica
+            </h2>
+            <p class="section-text">
+              Startups, agencias y áreas de TI confían en nosotros para mantener
+              su software sano mientras crecen.
+            </p>
+          </div>
+
+          <ul class="service-list">
+            <li class="service-item">
+              <span class="service-icon" aria-hidden="true">
+                <!-- Lucide icon: send -->
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="service-title">Publicación</h3>
+                <p class="service-text">
+                  Planea, revisa y publica cada versión con controles de calidad
+                  automáticos.
                 </p>
-
-                <form class="subscribe-form hero-form" action="#hero">
-                    <label for="hero-email" class="visually-hidden">Correo electrónico</label>
-                    <input type="email" id="hero-email" name="email" class="form-input" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
-                    <p class="form-error">Escribe un correo válido, por ejemplo: tucorreo@ejemplo.com</p>
-                    <button type="submit" class="btn-primary">Suscribirme</button>
-                </form>
-            </div>
-        </section>
-
-         <!-- ===== ABOUT ===== -->
-        <section class="section" id="about">
-            <div class="wrapper two-columns">
-                <div>
-                    <p class="section-tag">Nosotros</p>
-                    <h2 class="section-title">El mejor lugar para auditar tu software</h2>
-                    <p class="section-text">
-                        Combinamos revisiones humanas y herramientas automáticas para encontrar errores, vulnerabilidades y deuda técnica. Te entregamos un reporte claro, con prioridades y pasos concretos para corregir.
-                    </p>
-                    <a href="#services" class="btn-primary">Conoce más <span aria-hidden="true">→</span></a>
-                </div>
-
-                <img src="assets/img/about-programmer.jpg" alt="Persona programando frente a varias pantallas con código" width="560" height="420" loading="lazy" class="about-image">
-            </div>
-        </section>
-
+              </div>
+            </li>
+            <li class="service-item">
+              <span class="service-icon" aria-hidden="true">
+                <!-- Lucide icon: bar chart -->
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 3v18h18" />
+                  <path d="M18 17V9" />
+                  <path d="M13 17V5" />
+                  <path d="M8 17v-3" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="service-title">Analítica</h3>
+                <p class="service-text">
+                  Mide el rendimiento de tu aplicación y recibe reportes fáciles
+                  de entender.
+                </p>
+              </div>
+            </li>
+            <li class="service-item">
+              <span class="service-icon" aria-hidden="true">
+                <!-- Lucide icon: users -->
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="service-title">Acompañamiento</h3>
+                <p class="service-text">
+                  Un auditor asignado resuelve tus dudas y revisa contigo cada
+                  hallazgo.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
-
-</body>
+  </body>
 </html>
